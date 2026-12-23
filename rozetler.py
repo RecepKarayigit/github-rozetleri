@@ -1,8 +1,9 @@
 """Bir GitHub profilinde görünen rozetleri (achievements) listeler.
 
-Kullanım: python rozetler.py <kullanıcı adı>
+Kullanım: python rozetler.py <kullanıcı adı> [--json]
 """
 import argparse
+import json
 import re
 import sys
 from urllib.parse import quote
@@ -32,11 +33,15 @@ def fetch(user):
 def main():
     parser = argparse.ArgumentParser(description="GitHub rozetlerini listeler")
     parser.add_argument("user", help="GitHub kullanıcı adı")
+    parser.add_argument("--json", action="store_true", help="JSON olarak yaz")
     args = parser.parse_args()
     try:
         badges = parse(fetch(args.user))
     except OSError as error:
         sys.exit(f"Sayfa okunamadı: {error}")
+    if args.json:
+        print(json.dumps([{"slug": s, "tier": t} for s, t in badges]))
+        return
     if not badges:
         print("Görünen rozet yok.")
     for slug, tier in badges:
