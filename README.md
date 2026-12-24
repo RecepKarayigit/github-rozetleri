@@ -5,6 +5,7 @@ Python dışında bir şey gerekmez.
 
 ```
 python rozetler.py torvalds
+python rozetler.py torvalds --json
 ```
 
 GitHub rozetler için bir API sunmadığından araç herkese açık profil sayfasını okur.
